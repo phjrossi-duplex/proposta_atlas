@@ -175,7 +175,22 @@
       </div>
       <div class="field">
         <label>PREVISÃO DE FECHAMENTO</label>
-        <input id="previsaoFechamento" type="text" placeholder="EX: DEZEMBRO/2026" oninput="atualizar()">
+        <select id="previsaoFechamento" onchange="atualizar()"></select>
+        <script>
+        (function(){
+          const sel = document.getElementById("previsaoFechamento");
+          const meses = ["JANEIRO","FEVEREIRO","MARÇO","ABRIL","MAIO","JUNHO","JULHO","AGOSTO","SETEMBRO","OUTUBRO","NOVEMBRO","DEZEMBRO"];
+          const hoje = new Date();
+          for (let i = 0; i < 13; i++) {
+            const d = new Date(hoje.getFullYear(), hoje.getMonth() + i, 1);
+            const label = meses[d.getMonth()] + "/" + d.getFullYear();
+            const opt = document.createElement("option");
+            opt.value = label;
+            opt.textContent = label;
+            sel.appendChild(opt);
+          }
+        })();
+        </script>
       </div>
       <div>
         <label>PERFIL DO CLIENTE <span id="perfil-range" style="font-size:0.75rem; color:var(--muted); margin-left:6px;">—</span></label>
