@@ -693,6 +693,8 @@ function gerarProposta() {
           const pct = c.admAtual > 0 ? ((diff / c.admAtual) * 100).toFixed(1).replace(".", ",") : "0,0";
           const sinal = diff >= 0 ? "-" : "+";
           svg = svg.replace(/\(X,X%\)/g, "(" + sinal + pct + "%)");
+          // Replace remaining R$ XX,XX in the seal
+          svg = svg.replace(/R\$ XX,XX/g, fmt(Math.abs(diff)));
         }
       }
       svgs.push(svg);
