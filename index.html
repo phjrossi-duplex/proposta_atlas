@@ -679,26 +679,26 @@ function gerarProposta() {
         const coverRect7 = '<rect x="90" y="140" width="900" height="100" style="fill:#f6f4ef;"/>';
         const nomeOverlay7 = '<text transform="translate(109.79 190.2)" style="fill:#2c1e16; font-family:Montserrat-SemiBoldItalic, Montserrat; font-size:52.25px; font-style:italic; font-weight:600;"><tspan x="0" y="0">Condomínio ' + c.nome + '</tspan></text>';
         svg = svg.replace('</svg>', coverRect7 + nomeOverlay7 + '</svg>');
-        // Valores ADM atual (vermelho)
-        const coverAdmTotal = '<rect x="740" y="570" width="280" height="45" style="fill:#f6f4ef;"/>';
-        const admTotal = '<text transform="translate(773 596)" style="fill:#f90303; font-family:Montserrat-ExtraBold, Montserrat; font-size:26px; font-weight:700;"><tspan x="0" y="0">' + fmt(c.admAtual) + '</tspan></text>';
-        const coverAdmUn = '<rect x="790" y="655" width="220" height="45" style="fill:#f6f4ef;"/>';
-        const admUn = '<text transform="translate(808 682)" style="fill:#f90303; font-family:Montserrat-ExtraBold, Montserrat; font-size:26px; font-weight:700;"><tspan x="0" y="0">' + fmt(c.admPorUnidade) + '</tspan></text>';
+        // Valores ADM atual (vermelho) - cobertura maior e texto centralizado
+        const coverAdmTotal = '<rect x="700" y="560" width="340" height="55" style="fill:#f6f4ef;"/>';
+        const admTotal = '<text transform="translate(870 596)" style="fill:#f90303; font-family:Montserrat, sans-serif; font-size:28px; font-weight:700; text-anchor:middle;"><tspan x="0" y="0">' + fmt(c.admAtual) + '</tspan></text>';
+        const coverAdmUn = '<rect x="750" y="645" width="280" height="55" style="fill:#f6f4ef;"/>';
+        const admUn = '<text transform="translate(890 682)" style="fill:#f90303; font-family:Montserrat, sans-serif; font-size:28px; font-weight:700; text-anchor:middle;"><tspan x="0" y="0">' + fmt(c.admPorUnidade) + '</tspan></text>';
         
         // Valores Atlas (branco no verde)
-        const coverAtlasTotal = '<rect x="1280" y="570" width="300" height="50" style="fill:#2f4a3f;"/>';
-        const atlasTotal = '<text transform="translate(1315 599)" style="fill:#fff; font-family:Montserrat-ExtraBold, Montserrat; font-size:35px; font-weight:700;"><tspan x="0" y="0">' + fmt(c.totalProposta || c.totalSugestao) + '</tspan></text>';
-        const coverAtlasUn = '<rect x="1360" y="655" width="220" height="45" style="fill:#2f4a3f;"/>';
-        const atlasUn = '<text transform="translate(1387 683)" style="fill:#fff; font-family:Montserrat-ExtraBold, Montserrat; font-size:29px; font-weight:700;"><tspan x="0" y="0">' + fmt(c.propostaPorUnidade || c.precoUnidadeSugestao) + '</tspan></text>';
+        const coverAtlasTotal = '<rect x="1240" y="555" width="360" height="60" style="fill:#2f4a3f;"/>';
+        const atlasTotal = '<text transform="translate(1420 599)" style="fill:#fff; font-family:Montserrat, sans-serif; font-size:34px; font-weight:700; text-anchor:middle;"><tspan x="0" y="0">' + fmt(c.totalProposta || c.totalSugestao) + '</tspan></text>';
+        const coverAtlasUn = '<rect x="1300" y="645" width="300" height="55" style="fill:#2f4a3f;"/>';
+        const atlasUn = '<text transform="translate(1450 683)" style="fill:#fff; font-family:Montserrat, sans-serif; font-size:30px; font-weight:700; text-anchor:middle;"><tspan x="0" y="0">' + fmt(c.propostaPorUnidade || c.precoUnidadeSugestao) + '</tspan></text>';
         // Selo: cobertura e novo texto
         let seloElements = "";
         if (c.selo === "COM CONTA INDIVIDUAL ITAÚ") {
           seloElements = '<circle cx="1721.56" cy="644.69" r="95" style="fill:#b08d57;"/>' +
             '<text transform="translate(1721.56 610)" style="font-family:Montserrat-Bold, Montserrat; font-weight:700; text-anchor:middle;">' +
-            '<tspan x="0" y="0" style="fill:#2f4a3f; font-size:14px;">COM</tspan>' +
-            '<tspan x="0" y="18" style="fill:#2f4a3f; font-size:14px;">CONTA</tspan>' +
-            '<tspan x="0" y="36" style="fill:#2f4a3f; font-size:14px;">INDIVIDUAL</tspan>' +
-            '<tspan x="0" y="60" style="fill:#fff; font-size:20px;">ITAÚ</tspan></text>';
+            '<tspan x="0" y="0" style="fill:#2f4a3f; font-size:16px;">COM</tspan>' +
+            '<tspan x="0" y="20" style="fill:#2f4a3f; font-size:16px;">CONTA</tspan>' +
+            '<tspan x="0" y="40" style="fill:#2f4a3f; font-size:16px;">INDIVIDUAL</tspan>' +
+            '<tspan x="0" y="66" style="fill:#fff; font-size:22px;">ITAÚ</tspan></text>';
         } else if (c.selo === "DESCONTO") {
           const totalProp = c.totalProposta || c.totalSugestao || 0;
           const diff = c.admAtual - totalProp;
@@ -712,7 +712,7 @@ function gerarProposta() {
         }
         // if empty, no seal
         // Cobertura da frase longa
-        const coverFrase = '<rect x="90" y="740" width="1400" height="80" style="fill:#f6f4ef;"/>';
+        const coverFrase = '<rect x="80" y="720" width="1500" height="120" style="fill:#f6f4ef;"/>';
         svg = svg.replace('</svg>', coverFrase + coverAdmTotal + admTotal + coverAdmUn + admUn + coverAtlasTotal + atlasTotal + coverAtlasUn + atlasUn + seloElements + '</svg>');
       }
       svgs.push(svg);
