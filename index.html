@@ -661,9 +661,23 @@ function gerarProposta() {
       btn.textContent = "Carregando página " + p + "...";
       let svgUrl = "pagina-" + p + ".svg";
       if (p === "07") {
+        if (c.selo === "COM CONTA INDIVIDUAL ITAÚ") svgUrl = "pagina-07-conta.svg";
+        else if (c.selo === "DESCONTO") svgUrl = "pagina-07-desconto.svg";
+        else svgUrl = "pagina-07-sem-selo.svg";
+      }
+      const r = await fetch(svgUrl);
+      let svg = await r.text();
+      
+      if (p === "01") {
+        const coverRect = '<rect x="100" y="750" width="500" height="80" style="fill:#f6f4ef;"/>';
+        const nomeOverlay = '<text transform="translate(112.11 770.37)" style="fill:#2c1e16; font-family:Montserrat, sans-serif; font-size:19.68px; font-weight:700;"><tspan x="0" y="0" style="letter-spacing:.25em;">CONDOMÍNIO ' + c.nome.toUpperCase() + '</tspan></text>';
+        const dataOverlay = '<text transform="translate(112.13 808.44)" style="fill:#2c1e16; font-family:Montserrat, sans-serif; font-size:19.68px; font-weight:700;"><tspan x="0" y="0" style="letter-spacing:.25em;">' + dataHoje + '</tspan></text>';
+        svg = svg.replace('</svg>', coverRect + nomeOverlay + dataOverlay + '</svg>');
+      }
+      
+      if (p === "07") {
         svg = svg.replace(/Condomínio Philadelphia/gi, "Condomínio " + c.nome);
         svg = svg.replace(/Condomínio Aurélio Porto/gi, "Condomínio " + c.nome);
-        // Substituir os 4 campos de valor (ordem: ADM total, ADM un, Atlas total, Atlas un)
         let count = 0;
         svg = svg.replace(/R\$ XX,XX/g, function() {
           count++;
@@ -673,13 +687,11 @@ function gerarProposta() {
           if (count === 4) return fmt(c.propostaPorUnidade || c.precoUnidadeSugestao);
           return "R$ XX,XX";
         });
-        // Desconto no selo (se for a versão desconto)
         if (c.selo === "DESCONTO") {
           const totalProp = c.totalProposta || c.totalSugestao || 0;
           const diff = c.admAtual - totalProp;
           const pct = c.admAtual > 0 ? ((diff / c.admAtual) * 100).toFixed(1).replace(".", ",") : "0,0";
           const sinal = diff >= 0 ? "-" : "+";
-          svg = svg.replace(/R\$ XX,XX/g, fmt(Math.abs(diff)));
           svg = svg.replace(/\(X,X%\)/g, "(" + sinal + pct + "%)");
         }
       }
