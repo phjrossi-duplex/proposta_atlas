@@ -280,7 +280,11 @@
       </div>
       <div>
         <label>TEXTO DO SELO (PÁGINA DE VALORES)</label>
-        <input id="selo" type="text" placeholder="EX: COM CONTA INDIVIDUAL ITAÚ" oninput="atualizar()" style="width:100%;">
+        <select id="selo" onchange="atualizar()" style="width:100%;">
+          <option value="">SEM SELO</option>
+          <option value="COM CONTA INDIVIDUAL ITAÚ">COM CONTA INDIVIDUAL ITAÚ</option>
+          <option value="DESCONTO">DESCONTO (calculado automaticamente)</option>
+        </select>
       </div>
     </div>
   </div>
@@ -687,12 +691,29 @@ function gerarProposta() {
         const coverAtlasUn = '<rect x="1360" y="655" width="220" height="45" style="fill:#2f4a3f;"/>';
         const atlasUn = '<text transform="translate(1387 683)" style="fill:#fff; font-family:Montserrat-ExtraBold, Montserrat; font-size:29px; font-weight:700;"><tspan x="0" y="0">' + fmt(c.propostaPorUnidade || c.precoUnidadeSugestao) + '</tspan></text>';
         // Selo: cobertura e novo texto
-        const selo = (c.selo || "COM CONTA INDIVIDUAL ITAÚ").toUpperCase();
-        const coverSelo = '<circle cx="1721.56" cy="644.69" r="95" style="fill:#b08d57;"/>';
-        const seloText = '<text transform="translate(1721.56 620)" style="font-family:Montserrat-Bold, Montserrat; font-weight:700; text-anchor:middle;"><tspan x="0" y="0" style="fill:#2f4a3f; font-size:13px;">COM</tspan><tspan x="0" y="16" style="fill:#2f4a3f; font-size:13px;">CONTA</tspan><tspan x="0" y="32" style="fill:#2f4a3f; font-size:13px;">INDIVIDUAL</tspan><tspan x="0" y="55" style="fill:#fff; font-size:18px;">ITAÚ</tspan></text>';
+        let seloElements = "";
+        if (c.selo === "COM CONTA INDIVIDUAL ITAÚ") {
+          seloElements = '<circle cx="1721.56" cy="644.69" r="95" style="fill:#b08d57;"/>' +
+            '<text transform="translate(1721.56 610)" style="font-family:Montserrat-Bold, Montserrat; font-weight:700; text-anchor:middle;">' +
+            '<tspan x="0" y="0" style="fill:#2f4a3f; font-size:14px;">COM</tspan>' +
+            '<tspan x="0" y="18" style="fill:#2f4a3f; font-size:14px;">CONTA</tspan>' +
+            '<tspan x="0" y="36" style="fill:#2f4a3f; font-size:14px;">INDIVIDUAL</tspan>' +
+            '<tspan x="0" y="60" style="fill:#fff; font-size:20px;">ITAÚ</tspan></text>';
+        } else if (c.selo === "DESCONTO") {
+          const totalProp = c.totalProposta || c.totalSugestao || 0;
+          const diff = c.admAtual - totalProp;
+          const pct = c.admAtual > 0 ? ((diff / c.admAtual) * 100).toFixed(1).replace(".", ",") : "0,0";
+          const sinal = diff >= 0 ? "-" : "+";
+          seloElements = '<circle cx="1721.56" cy="644.69" r="95" style="fill:#b08d57;"/>' +
+            '<text transform="translate(1721.56 620)" style="font-family:Montserrat-Bold, Montserrat; font-weight:700; text-anchor:middle;">' +
+            '<tspan x="0" y="0" style="fill:#2f4a3f; font-size:13px;">DESCONTO</tspan>' +
+            '<tspan x="0" y="22" style="fill:#fff; font-size:16px;">R$ ' + Math.abs(diff).toLocaleString("pt-BR", {minimumFractionDigits:2}) + '</tspan>' +
+            '<tspan x="0" y="42" style="fill:#fff; font-size:14px;">(' + sinal + pct + '%)</tspan></text>';
+        }
+        // if empty, no seal
         // Cobertura da frase longa
         const coverFrase = '<rect x="90" y="740" width="1400" height="80" style="fill:#f6f4ef;"/>';
-        svg = svg.replace('</svg>', coverFrase + coverAdmTotal + admTotal + coverAdmUn + admUn + coverAtlasTotal + atlasTotal + coverAtlasUn + atlasUn + coverSelo + seloText + '</svg>');
+        svg = svg.replace('</svg>', coverFrase + coverAdmTotal + admTotal + coverAdmUn + admUn + coverAtlasTotal + atlasTotal + coverAtlasUn + atlasUn + seloElements + '</svg>');
       }
       svgs.push(svg);
     }
