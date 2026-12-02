@@ -678,6 +678,7 @@ function gerarProposta() {
       if (p === "07") {
         svg = svg.replace(/Condomínio Philadelphia/gi, "Condomínio " + c.nome);
         svg = svg.replace(/Condomínio Aurélio Porto/gi, "Condomínio " + c.nome);
+        svg = svg.replace(/\(XX unidades\)/g, "(" + c.unidades + " unidades)");
         let count = 0;
         svg = svg.replace(/R\$ XX,XX/g, function() {
           count++;
