@@ -550,7 +550,7 @@ function atualizar() {
     propostaPorUnidade: hasProposta ? propostaPorUnidade : precoUnidadeSugestao,
     diffTotal, diffPct, status, statusDetalhe, hasProposta,
     motivo: document.getElementById("motivo").value.trim(),
-    selo: document.getElementById("selo").value.trim() || "COM CONTA INDIVIDUAL ITAÚ"
+    selo: document.getElementById("selo").value.trim()
   };
 
   let html = `<p><strong>CONDOMÍNIO:</strong> ${nome.toUpperCase()} · ${perfil} / ${tamanho.toUpperCase()} (${unidades} UN.)</p>`;
